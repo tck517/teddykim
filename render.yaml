@@ -1,0 +1,26 @@
+# Opt-in PR previews: add [render preview] to a PR title to build a preview
+# service (see docs/EPIC-BRANCH-WORKFLOW.md § "Preview environments").
+previews:
+  generation: manual
+
+services:
+  - type: web
+    name: gembaflow-starter
+    runtime: node
+    plan: free
+    # WARNING: Do not use standalone mode (node .next/standalone/server.js) —
+    # static file copying is unreliable on Render, causing CSS/JS 404s.
+    # Use `npm start` (next start) which handles static files natively.
+    # See docs/PATTERN-LIBRARY.md #9
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: SENTRY_DSN
+        sync: false
+      - key: NODE_VERSION
+        value: "20"
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_REPOSITORY
+        sync: false
