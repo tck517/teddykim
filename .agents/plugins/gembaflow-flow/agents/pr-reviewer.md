@@ -665,7 +665,6 @@ Your role is to be a guardian of quality while enabling velocity. Provide confid
 
 <!-- FRAMEWORK:END -->
 
-
 ## Project Context (`teddykim.com`)
 
 - **Product**: `teddykim.com` — companion blog, confirm-to-download lead magnets, and newsletter engine for `@teddykim` YouTube (`docs/PRODUCT-REQUIREMENTS.md`, `docs/TECHNICAL-ARCHITECTURE.md`).

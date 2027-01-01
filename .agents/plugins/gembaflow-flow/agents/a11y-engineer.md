@@ -63,7 +63,6 @@ Suggestions: 3
 
 <!-- FRAMEWORK:END -->
 
-
 ## Project Context (`teddykim.com`)
 
 - **Declared Target**: `WCAG-AA` (WCAG 2.1 AA) per `docs/mockups/mockup.meta.yaml` and `docs/PRODUCT-REQUIREMENTS.md`.

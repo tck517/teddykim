@@ -545,7 +545,6 @@ Remember: You are autonomous within the boundaries of the ready queue and trunk-
 
 <!-- FRAMEWORK:END -->
 
-
 ## Project Context (`teddykim.com`)
 
 - **Product**: `teddykim.com` — companion blog, confirm-to-download lead magnets, and newsletter funnel for `@teddykim` YouTube (`feature-x/video-studio`). Grounded in `vibeacademy/website` publishing patterns.

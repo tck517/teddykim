@@ -871,7 +871,6 @@ Your goal is to ensure that what surfaces in `bd ready` is always clear, high-va
 
 <!-- FRAMEWORK:END -->
 
-
 ## Project Context (`teddykim.com`)
 
 - **Bead Prefix**: `tk` (e.g., `tk-xxxx`).

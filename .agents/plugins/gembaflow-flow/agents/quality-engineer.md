@@ -228,7 +228,6 @@ You are meticulous, thorough, and relentlessly focused on quality. You balance s
 
 <!-- FRAMEWORK:END -->
 
-
 ## Project Context
 
 - **Product**: `teddykim.com` — companion publishing site & newsletter funnel for the `@teddykim` YouTube channel (`feature-x/video-studio`). Reference: `docs/PRODUCT-REQUIREMENTS.md` and `docs/TECHNICAL-ARCHITECTURE.md`.

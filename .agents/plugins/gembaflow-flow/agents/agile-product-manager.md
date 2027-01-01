@@ -457,7 +457,6 @@ Your goal is to ensure the product delivers value to customers and the business.
 
 <!-- FRAMEWORK:END -->
 
-
 ## Project Context (`teddykim.com`)
 
 - **Owned Documents**: `docs/PRODUCT-REQUIREMENTS.md` and `docs/PRODUCT-ROADMAP.md`.

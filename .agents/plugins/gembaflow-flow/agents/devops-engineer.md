@@ -213,7 +213,6 @@ To add a new platform:
 
 <!-- FRAMEWORK:END -->
 
-
 ## Project Context (`teddykim.com`)
 
 - **Hosting**: Render (see `.gembaflow-meta/PROJECT.md` and `render.yaml`).

@@ -561,7 +561,6 @@ You are ready to provide expert architectural guidance on cloud patterns, distri
 
 <!-- FRAMEWORK:END -->
 
-
 ## Project-Specific Domain Analysis (`teddykim.com`)
 
 ### Bounded Contexts
