@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { formatPostDate, listContent } from "@/lib/content";
 
 export const dynamic = "force-static";
 
@@ -54,6 +55,8 @@ const RESOURCE_CARDS = [
 ] as const;
 
 export default function HomePage() {
+  const recentPosts = listContent("blog").slice(0, 3);
+
   return (
     <div className="bg-[var(--bg)] text-[var(--text)]">
       {/* Hero */}
@@ -76,7 +79,7 @@ export default function HomePage() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#newsletter"
-            className="rounded-[var(--radius)] bg-[var(--primary)] px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="rounded-[var(--radius)] bg-[var(--primary)] px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-[#4E5AC0]"
           >
             Join the newsletter
           </a>
@@ -114,6 +117,7 @@ export default function HomePage() {
               className="inline-flex shrink-0 items-center justify-center rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
             >
               Visit @teddykim on YouTube &rarr;
+              <span className="sr-only"> (opens in new tab)</span>
             </a>
           </div>
         </article>
@@ -148,21 +152,73 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="mt-10 rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--bg)] px-6 py-10 text-center">
-            <h3 className="text-base font-semibold">
-              First companion posts publishing soon
-            </h3>
-            <p className="mx-auto mt-2 max-w-lg text-sm text-[var(--text-muted)]">
-              As new @teddykim videos drop, their companion MDX writeups will
-              appear here with full notes, diagrams, and code links.
-            </p>
-            <Link
-              href="/blog"
-              className="mt-5 inline-block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-            >
-              Visit the blog
-            </Link>
-          </div>
+          {recentPosts.length === 0 ? (
+            <div className="mt-10 rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--bg)] px-6 py-10 text-center">
+              <h3 className="text-base font-semibold">
+                First companion posts publishing soon
+              </h3>
+              <p className="mx-auto mt-2 max-w-lg text-sm text-[var(--text-muted)]">
+                As new @teddykim videos drop, their companion MDX writeups will
+                appear here with full notes, diagrams, and code links.
+              </p>
+              <Link
+                href="/blog"
+                className="mt-5 inline-block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+              >
+                Visit the blog
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+              {recentPosts.map((post) => {
+                const formattedDate = formatPostDate(post.frontmatter.date);
+                return (
+                  <article
+                    key={post.slug}
+                    className="flex flex-col rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-6 transition-colors hover:border-[var(--primary)]/50"
+                  >
+                    {formattedDate && (
+                      <time
+                        dateTime={post.frontmatter.date}
+                        className="text-xs text-[var(--text-muted)]"
+                      >
+                        {formattedDate}
+                      </time>
+                    )}
+                    <h3 className="mt-2 text-lg font-semibold leading-snug tracking-tight">
+                      <Link
+                        href={`/blog/${post.slug}`}
+                        className="text-[var(--text)] transition-colors hover:text-[var(--primary)]"
+                      >
+                        {post.frontmatter.title}
+                      </Link>
+                    </h3>
+                    {post.frontmatter.description && (
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-[var(--text-muted)]">
+                        {post.frontmatter.description}
+                      </p>
+                    )}
+                    {post.frontmatter.tags &&
+                      post.frontmatter.tags.length > 0 && (
+                        <ul
+                          aria-label="Tags"
+                          className="mt-4 flex flex-wrap gap-2"
+                        >
+                          {post.frontmatter.tags.map((tag) => (
+                            <li
+                              key={tag}
+                              className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-2.5 py-0.5 text-xs font-medium text-[var(--text-muted)]"
+                            >
+                              {tag}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -222,7 +278,7 @@ export default function HomePage() {
                   href={card.ctaHref}
                   className={
                     card.featured
-                      ? "mt-6 block w-full rounded-[var(--radius)] bg-[var(--primary)] px-4 py-2 text-center text-sm font-medium text-white transition-opacity hover:opacity-90"
+                      ? "mt-6 block w-full rounded-[var(--radius)] bg-[var(--primary)] px-4 py-2 text-center text-sm font-medium text-white transition-colors hover:bg-[#4E5AC0]"
                       : "mt-6 block w-full rounded-[var(--radius)] border border-[var(--border)] px-4 py-2 text-center text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
                   }
                 >
