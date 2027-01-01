@@ -97,7 +97,6 @@ describe("safety-guard.sh (PreToolUse)", () => {
   });
 
   const askCommands = [
-    ["bd dolt push", "bd dolt push"],
     ["bd dolt pull", "bd dolt pull"],
     ["bd init", "bd init"],
     ["bd close", "bd close gf-123"],
@@ -117,6 +116,7 @@ describe("safety-guard.sh (PreToolUse)", () => {
   const allowCases = [
     ["run_command", { CommandLine: "npm test" }],
     ["run_command", { CommandLine: "bd show gf-123 --json" }],
+    ["run_command", { CommandLine: "bd dolt push" }],
     ["run_command", { CommandLine: "git push --force-with-lease origin feat/x" }],
     ["run_command", { CommandLine: "cat .env.example" }],
     ["read_file", { Path: "/repo/.env.example" }],
