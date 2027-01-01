@@ -1,0 +1,48 @@
+---
+title: "Welcome to teddykim.com: Notes & Companions for @teddykim"
+date: "2027-01-01"
+description: "How this companion hub pairs @teddykim YouTube videos produced with feature-x/video-studio with durable engineering notes, code references, and checklists."
+tags:
+  - meta
+  - youtube
+  - engineering
+youtubeId: "dQw4w9WgXcQ"
+draft: false
+---
+
+Every video on the **@teddykim** YouTube channel moves quickly—slides flash past, terminal output scrolls off-screen, and architecture trade-offs deserve room to breathe. **teddykim.com** is the calm, static-first companion hub where those ideas live in durable written form.
+
+<Video
+  provider="youtube"
+  id="dQw4w9WgXcQ"
+  title="@teddykim YouTube channel companion walkthrough"
+/>
+
+## How videos and notes fit together
+
+Videos are scripted, recorded, and assembled with **feature-x/video-studio**. Once a cut is ready, a companion MDX post lands directly in this repository alongside the exact code snippets, architecture diagrams, and practical checklists referenced on screen.
+
+- **Readable first:** static HTML rendered at build time with clean typography and zero trackers.
+- **Versioned in Git:** every post and update goes through normal code review.
+- **Easy to revisit:** grab a snippet or checklist later without scrubbing through a timeline.
+
+## Minimal MDX authoring workflow
+
+Adding a new companion writeup is just a single Markdown file with structured frontmatter and an optional YouTube embed:
+
+```yaml
+---
+title: "Your Companion Title"
+date: "2027-01-08"
+description: "One-sentence summary shown on /blog and in social previews."
+tags:
+  - engineering
+draft: true
+---
+```
+
+While `draft: true` is set, the post renders in local development and pull-request previews so reviewers can inspect layout and embeds before launch. In production, draft posts stay hidden from `/blog`, return a `404` at `/blog/[slug]`, and stay excluded from `/sitemap.xml`.
+
+## What to read next
+
+Check the [blog index](/blog) as new episodes ship, visit the [about page](/about) for background on the channel, or jump straight to the [newsletter signup](/#newsletter) to get future companion notes delivered straight to your inbox.
