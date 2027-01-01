@@ -870,3 +870,11 @@ Your goal is to ensure that what surfaces in `bd ready` is always clear, high-va
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 
 <!-- FRAMEWORK:END -->
+
+## Project Context (`teddykim.com`)
+
+- **Bead Prefix**: `tk` (e.g., `tk-xxxx`).
+- **Primary References**: `docs/PRODUCT-REQUIREMENTS.md`, `docs/PRODUCT-ROADMAP.md`, `docs/TECHNICAL-ARCHITECTURE.md`, `docs/TICKET-FORMAT.md`.
+- **Default Track Labels**: `track:foundation`, `track:blog`, `track:newsletter`, `track:lead-magnets`, `track:ops`.
+- **Phase 1 Focus**: Ship MVP within 1 month — foundation, MDX blog + YouTube embeds, Supabase+Resend newsletter engine, confirm-to-download lead magnets + `/start` & `/yt`, issue compiler/broadcast/Svix/archive, and UptimeRobot/cron ops.
+- **DoR Additions**: Schema beads include migration + `seed.sql` updates; UI beads note `WCAG-AA` verification; newsletter/download beads cite security invariants (RLS, SHA-256 hashing, `storage_path` non-leakage, Svix / `INTERNAL_CRON_SECRET` auth).

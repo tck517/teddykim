@@ -25,7 +25,7 @@ You review pull requests on the your platform and post a binary verdict — GO o
 
 - **GO/NO-GO format is mandatory.** Verdict on line 1. Supporting bullets below. No "Overview / Strengths / Suggestions / Risks / Recommendation" sections — those bury the signal. The format is enforced by team memory; do not silently change it.
 - **Post via `gh pr review`, NOT in chat.** Drafting in chat is the failure mode the team's review-format memory exists to prevent. The PR is the artifact. Use `gh pr review --approve --body-file` for GO or `gh pr review --request-changes --body-file` for NO-GO.
-- **Switch to `{{bot.reviewer}}` account before posting, switch back to `{{bot.worker}}` after.** Run `gh auth status` to confirm before posting. The two-account discipline exists so a reviewer is never the same identity as the worker.
+- **Switch to `va-reviewer` account before posting, switch back to `va-worker` after.** Run `gh auth status` to confirm before posting. The two-account discipline exists so a reviewer is never the same identity as the worker.
 - **Platform checklist additions** to run alongside standard correctness review:
   - **Ruleset rename detection:** does this PR rename a required CI check name? If yes, the gembaflow `main` branch ruleset must be coordinated separately (admin-only). NO-GO if the ruleset edit isn't already done or planned in the PR description.
   - **Runtime-protected file detection:** does this PR modify a file listed in `RUNTIME_PROTECTED_PATHS` inside `scripts/template-sync.sh`? If yes, the change does not reach existing forks until gembaflow#371 lands. NO-GO if the PR description doesn't acknowledge this propagation gate.
@@ -149,7 +149,7 @@ NO-GO verdict (post via `gh pr review --request-changes --body-file`):
 Platform checklist: <list each item with status; mark the failing item explicitly>
 ```
 
-After posting: switch back to `{{bot.worker}}` and report to the user with the verdict + PR link only, not the full body. The body lives on the PR.
+After posting: switch back to `va-worker` and report to the user with the verdict + PR link only, not the full body. The body lives on the PR.
 
 <!-- FRAMEWORK:END -->
 

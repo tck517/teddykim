@@ -70,8 +70,8 @@ bash scripts/substitute-config-placeholders.sh --check
   Do not start the drain loop until substitution succeeds. Per #493 (closes
   the opaque-failure cause-of-confusion surfaced in downstream-report #492).
 
-1. **`gh` CLI is authenticated as `{{bot.worker}}`** — `gh auth status` shows
-   `{{bot.worker}}` as the active account. If not, run `gh auth switch -u {{bot.worker}}`.
+1. **`gh` CLI is authenticated as `va-worker`** — `gh auth status` shows
+   `va-worker` as the active account. If not, run `gh auth switch -u va-worker`.
 2. **Repository accessible** — `gh repo view --json nameWithOwner` succeeds.
 3. **Beads tracker healthy** — `.beads/` exists, `bd ready --json --limit 0`
    parses (valid JSON array), and `bd dep cycles --json` returns `[]`. A

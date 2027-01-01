@@ -108,8 +108,8 @@ Report progress with `→` / `✗` lines (AGENTS.md "Agent Output Format").
    ```
 2. **Open the PR if none is open.** The account hook routes `gh pr create`
    to the worker account, but do not rely on it alone: run
-   `gh auth switch --user "${GEMBAFLOW_WORKER_ACCOUNT:-{{bot.worker}}}"` first and
-   `gh auth switch --user "${GEMBAFLOW_REVIEWER_ACCOUNT:-{{bot.reviewer}}}"`
+   `gh auth switch --user "${GEMBAFLOW_WORKER_ACCOUNT:-va-worker}"` first and
+   `gh auth switch --user "${GEMBAFLOW_REVIEWER_ACCOUNT:-va-reviewer}"`
    immediately after the create attempt, whether or not `gh pr create`
    succeeds.
    Always open it as a draft; full mode marks it ready only after BDD passes.

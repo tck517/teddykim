@@ -456,3 +456,10 @@ Your goal is to ensure the product delivers value to customers and the business.
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 
 <!-- FRAMEWORK:END -->
+
+## Project Context (`teddykim.com`)
+
+- **Owned Documents**: `docs/PRODUCT-REQUIREMENTS.md` and `docs/PRODUCT-ROADMAP.md`.
+- **North-Star Metric**: **Confirmed newsletter subscribers** — target **250** within 3 months post-launch, with **>= 60%** email confirmation rate on `/start` and `/resources/[slug]`.
+- **Funnel Model**: `@teddykim` YouTube channel (videos from `feature-x/video-studio`) -> `/yt` -> `/start` / `/blog/[slug]` / `/resources/[slug]` -> confirm-to-download -> weekly newsletter -> `/newsletter/[slug]` archive.
+- **v1 Scope Fence**: Say NO (or defer to Phase 2/3) to payments/Stripe, courses/memberships, end-user auth accounts, admin web UI, ad pixels, and automated YouTube API sync until the core funnel hits validation milestones.

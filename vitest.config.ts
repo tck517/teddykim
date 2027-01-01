@@ -12,5 +12,13 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
+    // Bound worker forks and timeout so spawnSync shell-script tests in
+    // scripts/__tests__/ do not starve Vitest IPC or trip the 5s default.
+    testTimeout: 30000,
+    poolOptions: {
+      forks: {
+        maxForks: 4,
+      },
+    },
   },
 });

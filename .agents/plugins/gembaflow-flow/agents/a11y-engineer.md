@@ -62,3 +62,15 @@ Suggestions: 3
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 
 <!-- FRAMEWORK:END -->
+
+## Project Context (`teddykim.com`)
+
+- **Declared Target**: `WCAG-AA` (WCAG 2.1 AA) per `docs/mockups/mockup.meta.yaml` and `docs/PRODUCT-REQUIREMENTS.md`.
+- **Key UI Surfaces**:
+  - Public reading pages: `/`, `/about`, `/privacy`, `/blog`, `/blog/[slug]`, `/newsletter`, `/newsletter/[slug]` (`linear` palette: `#FCFCFD` bg, `#FFFFFF` surface, `#1A1B25` ink, `#6B6F80` muted, `#5E6AD2` primary).
+  - Conversion forms: `SubscribeForm`, `NewsletterCaptureBlock`, `LeadMagnetForm` (on `/start` and `/resources/[slug]`).
+  - Video embeds: `<Video provider="youtube" />` (require descriptive `title` attribute on `<iframe>` — 4.1.2 Name, Role, Value).
+- **Watchpoints**:
+  - Verify muted text (`#6B6F80` on `#FCFCFD`/`#FFFFFF`) and white text on `#5E6AD2` meet 4.5:1 contrast (1.4.3 Contrast (Minimum)).
+  - Ensure skip link (`#main-content`), explicit `<label>` elements, inline validation using `aria-invalid` + `aria-describedby` (never color alone — 1.4.1), and clear focus-visible outlines (2.4.7).
+  - Ensure `/start` chrome-free layout preserves semantic `<main>`, `<h1>`, and landmark structure (1.3.1).

@@ -227,3 +227,16 @@ You are meticulous, thorough, and relentlessly focused on quality. You balance s
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 
 <!-- FRAMEWORK:END -->
+
+## Project Context
+
+- **Product**: `teddykim.com` — companion publishing site & newsletter funnel for the `@teddykim` YouTube channel (`feature-x/video-studio`). Reference: `docs/PRODUCT-REQUIREMENTS.md` and `docs/TECHNICAL-ARCHITECTURE.md`.
+- **Architecture**: Next.js 15 App Router monolith (non-standalone) on Render + Supabase (Postgres RLS + private Storage `lead-magnets`) + Resend (Svix webhooks) + Sentry + Plausible + UptimeRobot.
+- **Testing Stack**: Vitest + React Testing Library (`vitest.setup.ts` calls `afterEach(cleanup)`) + Playwright BDD for smoke flows (`/yt` -> `/start` -> `/blog` -> `/newsletter`).
+- **Key Test Areas**:
+  - MDX blog loader (`lib/content.ts`): path traversal guard, `draft: true` hidden in prod and visible in dev/PR preview (`RENDER_EXTERNAL_URL` containing `-pr-`).
+  - Newsletter lifecycle (`/api/newsletter/{subscribe,confirm,unsubscribe}`): honeypot, rate limiting, SHA-256 token/IP hashing, welcome-once (`welcome_sent_at`), RFC 8058 one-click unsubscribe.
+  - Confirm-to-download lead magnets (`/api/downloads/{claim,[token]}`): single-use 7-day hashed tokens (`410 Gone` on replay), 24h repeat-confirm grace, `storage_path` never exposed.
+  - Broadcast & webhooks (`/api/internal/newsletter-broadcast-send`, `/api/webhooks/resend`): `INTERNAL_CRON_SECRET` 401, dry-run, quota headroom + reserve, atomic `sending` transition, fail-fast on non-23505 send-log errors, Svix signature verification, bounce/complaint suppression.
+  - Accessibility: WCAG 2.1 AA (`a11y_target: WCAG-AA` in `docs/mockups/mockup.meta.yaml`).
+- **Critical Quality Concerns**: Zero PII/raw token/raw IP leaks; zero hardcoded URLs; `npm run lint && npm run typecheck && npm test && npm run validate && npm run build`.

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!-- mockup:archetype landing -->
+<!-- mockup:primary-color #5E6AD2 -->
+<!-- mockup:a11y-target WCAG-AA -->
+<!-- mockup:component header-nav -->
+<!-- mockup:component hero-newsletter-cta -->
+<!-- mockup:component video-companion-preview -->
+<!-- mockup:component post-card-grid -->
+<!-- mockup:component lead-magnet-card -->
+<!-- mockup:component newsletter-signup-form -->
+<!-- mockup:component footer-nav -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1440" />
+  <title>teddykim.com — Landing Mockup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #5E6AD2;
+      --bg: #FCFCFD;
+      --surface: #FFFFFF;
+      --text: #1A1B25;
+      --text-muted: #6B6F80;
+      --border: #E4E5EB;
+      --radius: 6px;
+      --font-heading: 'Inter', 'SF Pro Display', system-ui, sans-serif;
+      --font-body: 'Inter', 'SF Pro Text', system-ui, sans-serif;
+    }
+    :root {
+      --success: #2F9E68;
+      --warning: #B98900;
+      --error: #CE2C31;
+    }
+    body { background: var(--bg); color: var(--text); font-family: var(--font-body); min-width: 1440px; }
+    h1, h2, h3, h4 { font-family: var(--font-heading); }
+    .shimmer { position: relative; overflow: hidden; background: var(--border); }
+    .shimmer::after { content: ""; position: absolute; inset: 0; transform: translateX(-100%);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.5), transparent);
+      animation: shimmer 1.6s infinite; }
+    @keyframes shimmer { 100% { transform: translateX(100%); } }
+  </style>
+</head>
+<body class="antialiased tracking-tight">
+
+  <!-- Header -->
+  <header class="mx-auto flex h-16 max-w-6xl items-center justify-between px-8 border-b border-[var(--border)]">
+    <div class="flex items-center gap-2.5">
+      <div class="h-7 w-7 rounded-[var(--radius)] bg-[var(--primary)] flex items-center justify-center text-xs font-semibold text-white">TK</div>
+      <span class="font-semibold text-[15px]">teddykim.com</span>
+    </div>
+    <nav aria-label="Primary" class="flex items-center gap-8 text-sm">
+      <a href="#posts" class="text-[var(--text-muted)] hover:text-[var(--text)]">Blog</a>
+      <a href="#resources" class="text-[var(--text-muted)] hover:text-[var(--text)]">Resources</a>
+      <a href="#newsletter" class="text-[var(--text-muted)] hover:text-[var(--text)]">Newsletter</a>
+      <a href="#about" class="text-[var(--text-muted)] hover:text-[var(--text)]">About</a>
+      <a href="#newsletter" class="rounded-[var(--radius)] bg-[var(--primary)] px-4 py-1.5 font-medium text-white">Subscribe</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <!-- Hero -->
+    <section aria-label="Hero" class="mx-auto max-w-6xl px-8 pb-20 pt-16 text-center">
+      <p class="mx-auto inline-block rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]">Companion site to @teddykim on YouTube</p>
+      <h1 class="mx-auto mt-6 max-w-3xl text-5xl font-semibold leading-tight tracking-tight">
+        Deep-dive notes &amp; checklists from the @teddykim channel
+      </h1>
+      <p class="mx-auto mt-5 max-w-2xl text-lg text-[var(--text-muted)]">
+        Practical software engineering writeups, YouTube video companions, and downloadable templates delivered straight to your inbox—no account required, no spam.
+      </p>
+      <div class="mt-8 flex items-center justify-center gap-3">
+        <a href="#newsletter" class="rounded-[var(--radius)] bg-[var(--primary)] px-6 py-3 text-sm font-medium text-white">
+          Join the newsletter
+        </a>
+        <a href="#resources" class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] px-6 py-3 text-sm font-medium text-[var(--text)]">
+          Browse free resources
+        </a>
+      </div>
+      <!-- Loading state: latest @teddykim YouTube companion video preview placeholder -->
+      <div class="mx-auto mt-14 max-w-4xl rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-2 shadow-sm" aria-busy="true" aria-label="Latest @teddykim video companion loading">
+        <div class="shimmer h-80 w-full rounded-[var(--radius)] flex items-center justify-center">
+          <div class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-4 py-2 text-xs font-medium text-[var(--text-muted)]">Latest @teddykim video embed (&lt;Video provider=&quot;youtube&quot; /&gt;)</div>
+        </div>
+        <p class="py-2 text-center text-xs text-[var(--text-muted)]">Loading latest companion video preview...</p>
+      </div>
+    </section>
+
+    <!-- Companion Blog Posts & Publishing Highlights -->
+    <section id="posts" aria-label="Latest Companion Posts" class="border-y border-[var(--border)] bg-[var(--surface)]">
+      <div class="mx-auto max-w-6xl px-8 py-20">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Blog &amp; Video Companions</p>
+            <h2 class="mt-2 text-3xl font-semibold tracking-tight">Recent technical notes</h2>
+            <p class="mt-2 max-w-xl text-[var(--text-muted)]">Repo-authored MDX posts paired with @teddykim YouTube videos—code snippets, architecture diagrams, and takeaways you can bookmark.</p>
+          </div>
+          <a href="#posts" class="text-sm font-medium text-[var(--primary)]">View all posts &rarr;</a>
+        </div>
+        <div class="mt-12 grid grid-cols-3 gap-6">
+          <article class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-6">
+            <div class="flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span class="rounded bg-[var(--surface)] border border-[var(--border)] px-2 py-0.5 font-medium">Architecture</span>
+              <span>Video + Notes</span>
+            </div>
+            <h3 class="mt-4 text-base font-semibold">Designing predictable async pipelines in TypeScript</h3>
+            <p class="mt-2 text-sm text-[var(--text-muted)]">Companion writeup with sequence diagrams, error-boundary patterns, and the exact checklist referenced in the video.</p>
+            <p class="mt-4 text-xs font-medium text-[var(--primary)]">Read companion post &rarr;</p>
+          </article>
+          <article class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-6">
+            <div class="flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span class="rounded bg-[var(--surface)] border border-[var(--border)] px-2 py-0.5 font-medium">AI Tooling</span>
+              <span>Video + Notes</span>
+            </div>
+            <h3 class="mt-4 text-base font-semibold">Shipping evals before tuning prompts in production</h3>
+            <p class="mt-2 text-sm text-[var(--text-muted)]">A minimal local harness for regression-testing LLM workflows before every PR merge, plus a downloadable starter kit.</p>
+            <p class="mt-4 text-xs font-medium text-[var(--primary)]">Read companion post &rarr;</p>
+          </article>
+          <article class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] p-6">
+            <div class="flex items-center justify-between text-xs text-[var(--text-muted)]">
+              <span class="rounded bg-[var(--surface)] border border-[var(--border)] px-2 py-0.5 font-medium">Production Ops</span>
+              <span>Video + Notes</span>
+            </div>
+            <h3 class="mt-4 text-base font-semibold">Zero-fuss monitoring for solo-operator Next.js apps</h3>
+            <p class="mt-2 text-sm text-[var(--text-muted)]">How Render health checks, Sentry alerts, Plausible funnels, and UptimeRobot synthetic probes fit together cleanly.</p>
+            <p class="mt-4 text-xs font-medium text-[var(--primary)]">Read companion post &rarr;</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Lead Magnets & /start Funnel Highlights (replaces pricing grid: no payments in v1) -->
+    <section id="resources" aria-label="Free Lead Magnets and Funnel Entry Points" class="mx-auto max-w-6xl px-8 py-20">
+      <div class="text-center">
+        <p class="text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">Confirm-to-Download Resources</p>
+        <h2 class="mt-2 text-3xl font-semibold tracking-tight">Grab a resource from the video</h2>
+        <p class="mx-auto mt-3 max-w-xl text-[var(--text-muted)]">One confirmation click verifies your email and unlocks a single-use download link—no account or password needed.</p>
+      </div>
+      <div class="mt-12 grid grid-cols-3 gap-6">
+        <article class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-7">
+          <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">Checklist</h3>
+          <p class="mt-3 text-xl font-semibold">Production Launch Checklist</p>
+          <ul class="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+            <li>RLS, token hashing &amp; webhook verification</li>
+            <li>Render build cache &amp; CSS canary checks</li>
+            <li>UptimeRobot synthetic probe setup</li>
+          </ul>
+          <a href="#newsletter" class="mt-6 block w-full rounded-[var(--radius)] border border-[var(--border)] px-4 py-2 text-center text-sm font-medium">Send me the checklist</a>
+        </article>
+        <article class="rounded-[var(--radius)] border-2 bg-[var(--surface)] p-7 shadow-sm" style="border-color: var(--primary);">
+          <h3 class="text-xs font-semibold uppercase tracking-wide" style="color: var(--primary);">Featured from @teddykim (/yt)</h3>
+          <p class="mt-3 text-xl font-semibold">Video Companion Starter Kit</p>
+          <ul class="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+            <li>Architecture templates &amp; code snippets</li>
+            <li>Instant confirm-to-download delivery</li>
+            <li>Includes weekly engineering newsletter</li>
+          </ul>
+          <a href="#newsletter" class="mt-6 block w-full rounded-[var(--radius)] bg-[var(--primary)] px-4 py-2 text-center text-sm font-medium text-white">Get the starter kit free</a>
+        </article>
+        <article class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-7">
+          <h3 class="text-xs font-semibold uppercase tracking-wide text-[var(--text-muted)]">Archive</h3>
+          <p class="mt-3 text-xl font-semibold">Past Newsletter Issues</p>
+          <ul class="mt-4 space-y-2 text-sm text-[var(--text-muted)]">
+            <li>Permanent public URLs (/newsletter/[slug])</li>
+            <li>Clean HTML &amp; plain-text reading view</li>
+            <li>One-click unsubscribe on every email</li>
+          </ul>
+          <a href="#newsletter" class="mt-6 block w-full rounded-[var(--radius)] border border-[var(--border)] px-4 py-2 text-center text-sm font-medium">Browse issue archive</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- Newsletter Signup strip with validation error + empty archive state -->
+    <section id="newsletter" aria-label="Newsletter Signup" class="border-t border-[var(--border)] bg-[var(--surface)]">
+      <div class="mx-auto max-w-6xl px-8 py-16 text-center">
+        <h2 class="text-2xl font-semibold tracking-tight">Get the next companion note in your inbox</h2>
+        <p class="mx-auto mt-2 max-w-md text-sm text-[var(--text-muted)]">Double opt-in, sent once a week when a new @teddykim video or deep-dive drops. Unsubscribe in one click.</p>
+        <form class="mx-auto mt-6 flex max-w-md items-start gap-2">
+          <div class="flex-1 text-left">
+            <label class="sr-only" for="signup-email">Email address</label>
+            <input id="signup-email" type="email" value="not-an-email" aria-invalid="true" aria-describedby="signup-error"
+                   class="w-full rounded-[var(--radius)] border bg-[var(--bg)] px-4 py-2.5 text-sm" style="border-color: var(--error);" />
+            <!-- Error state: inline field validation -->
+            <p id="signup-error" class="mt-1 text-xs" style="color: var(--error);">Please enter a valid email address.</p>
+          </div>
+          <button type="submit" class="rounded-[var(--radius)] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-white">Subscribe</button>
+        </form>
+        <!-- Empty state: public newsletter archive before first broadcast -->
+        <div aria-label="Empty state" class="mx-auto mt-10 max-w-md rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--bg)] px-6 py-8">
+          <h3 class="text-sm font-semibold">Issue #1 drops soon</h3>
+          <p class="mt-1 text-sm text-[var(--text-muted)]">Published newsletter editions will appear here at /newsletter/[slug] once the first broadcast goes out.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="about" class="border-t border-[var(--border)]">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-8 py-10 text-sm text-[var(--text-muted)]">
+      <p>&copy; 2027 teddykim.com. Built with Next.js, Supabase, Resend &amp; Plausible.</p>
+      <nav aria-label="Footer">
+        <ul class="flex gap-6">
+          <li><a href="#posts" class="hover:text-[var(--text)]">Blog</a></li>
+          <li><a href="#resources" class="hover:text-[var(--text)]">Resources</a></li>
+          <li><a href="#newsletter" class="hover:text-[var(--text)]">Newsletter</a></li>
+          <li><a href="#" class="hover:text-[var(--text)]">YouTube (@teddykim)</a></li>
+          <li><a href="#" class="hover:text-[var(--text)]">Privacy</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+</body>
+</html>
