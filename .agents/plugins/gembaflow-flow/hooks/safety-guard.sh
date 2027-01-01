@@ -12,7 +12,7 @@
 #     - Reading/writing secret files (.env, .env.* except .env.example/.sample/.template,
 #       *.key, *.pem, credentials.json, secrets.json, *secret*, *credentials*)
 #   ASK:
-#     - bd dolt push / bd dolt pull (operator-authorized remote tracker sync)
+#     - bd dolt pull (operator-authorized remote tracker pull; bd dolt push is allowed)
 #     - bd init (can overwrite tracker data)
 #     - bd close (workers never close; operator-only post-merge)
 #     - Plain git push --force / -f (--force-with-lease on non-main branches allowed)
@@ -113,8 +113,8 @@ case "$tool_name" in
     fi
 
     # 2. Explicit operator confirmation gates
-    if printf '%s' "$cmd" | grep -qE '(^|[;&|[:space:]])bd[[:space:]]+dolt[[:space:]]+(push|pull)([[:space:];&|]|$)'; then
-      emit_decision "ask" "Beads remote sync (bd dolt push/pull) requires explicit operator authorization."
+    if printf '%s' "$cmd" | grep -qE '(^|[;&|[:space:]])bd[[:space:]]+dolt[[:space:]]+pull([[:space:];&|]|$)'; then
+      emit_decision "ask" "Beads remote pull (bd dolt pull) requires explicit operator authorization."
       exit 0
     fi
 
