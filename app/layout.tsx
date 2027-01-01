@@ -1,9 +1,26 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
+import { ChromeGate } from "@/components/ChromeGate";
+import { PlausibleScript } from "@/components/PlausibleScript";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
+import { getFallbackOrigin } from "@/lib/request-origin";
 import "./globals.css";
 
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Agile Flow",
-  description: "Workshop template for agentic development workflows",
+  metadataBase: new URL(getFallbackOrigin()),
+  title: {
+    default: "teddykim.com",
+    template: "%s | teddykim.com",
+  },
+  description:
+    "Deep-dive engineering notes, @teddykim YouTube video companions, and downloadable checklists.",
 };
 
 export default function RootLayout({
@@ -12,8 +29,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" className={inter.variable}>
+      <body className="flex min-h-screen flex-col antialiased tracking-tight">
+        <a href="#main-content" className="skip-link sr-only">
+          Skip to main content
+        </a>
+        <PlausibleScript />
+        <ChromeGate>
+          <SiteHeader />
+        </ChromeGate>
+        <main id="main-content" className="flex-1">
+          {children}
+        </main>
+        <ChromeGate>
+          <SiteFooter />
+        </ChromeGate>
+      </body>
     </html>
   );
 }

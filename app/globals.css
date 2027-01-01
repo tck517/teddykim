@@ -1,131 +1,171 @@
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Design tokens: linear style (docs/mockups/index.html & mockup.meta.yaml) */
+:root {
+  --primary: #5E6AD2;
+  --bg: #FCFCFD;
+  --surface: #FFFFFF;
+  --text: #1A1B25;
+  --text-muted: #6B6F80;
+  --border: #E4E5EB;
+  --radius: 6px;
+  --success: #2F9E68;
+  --warning: #B98900;
+  --error: #CE2C31;
+  --font-heading: var(--font-inter), "Inter", "SF Pro Display", system-ui, sans-serif;
+  --font-body: var(--font-inter), "Inter", "SF Pro Text", system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  --font-sans: var(--font-body);
+  --font-heading: var(--font-heading);
+  --radius-linear: var(--radius);
+}
+
+@layer base {
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Unlayered so focused state always overrides Tailwind v4 .sr-only utilities. */
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  width: auto;
+  height: auto;
   margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-  line-height: 1.6;
-  color: #1a1a1a;
-  max-width: 640px;
-  margin: 0 auto;
-  padding: 2rem 1rem;
-}
-
-h1 {
-  font-size: 1.75rem;
-  margin-bottom: 0.5rem;
-}
-
-h2 {
-  font-size: 1.25rem;
-  margin-top: 1.5rem;
-  margin-bottom: 0.5rem;
-}
-
-ul {
-  padding-left: 1.5rem;
-}
-
-li {
-  margin-bottom: 0.25rem;
-}
-
-code {
-  background: #f0f0f0;
-  padding: 0.15rem 0.35rem;
-  border-radius: 3px;
-  font-size: 0.9em;
-}
-
-/* Auth scaffold (docs/PATTERN-LIBRARY.md #24 — magic-link auth) */
-
-.auth-main {
-  padding-top: 1rem;
-}
-
-.auth-card {
-  border: 1px solid #e0e0e0;
-  border-radius: 8px;
-  padding: 1.5rem;
-  margin-top: 1rem;
-}
-
-.auth-title {
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-
-.auth-muted {
-  color: #555;
-  font-size: 0.95em;
-}
-
-.auth-form {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-top: 1rem;
-}
-
-.auth-form label {
-  font-size: 0.9em;
+  overflow: visible;
+  clip: auto;
+  clip-path: none;
+  white-space: normal;
+  z-index: 100;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: #FFFFFF;
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
   font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(26, 27, 37, 0.16);
 }
 
-.auth-form input {
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  padding: 0.5rem 0.75rem;
-  font-size: 1em;
-}
+@layer components {
+  /* Starter auth scaffold compatibility (docs/PATTERN-LIBRARY.md #24) */
+  .auth-main {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
 
-.auth-form button,
-.auth-main form button[type="submit"] {
-  background: #1a1a1a;
-  color: #fff;
-  border: none;
-  border-radius: 6px;
-  padding: 0.6rem 1rem;
-  font-size: 0.95em;
-  cursor: pointer;
-}
+  .auth-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1.5rem;
+    margin-top: 1rem;
+  }
 
-.auth-form button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
+  .auth-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
 
-.auth-error {
-  color: #991b1b;
-  font-size: 0.9em;
-}
+  .auth-muted {
+    color: var(--text-muted);
+    font-size: 0.95em;
+  }
 
-/* Coming-soon landing (launch.config.json launch_mode — lib/launch.ts) */
+  .auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
 
-.coming-soon-main {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 70vh;
-  padding-top: 2rem;
-}
+  .auth-form label {
+    font-size: 0.9em;
+    font-weight: 500;
+  }
 
-.coming-soon-title {
-  font-size: 2.25rem;
-  letter-spacing: -0.02em;
-}
+  .auth-form input {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.5rem 0.75rem;
+    font-size: 1em;
+    background: var(--surface);
+  }
 
-.coming-soon-tagline {
-  color: #555;
-  font-size: 1.1rem;
-  margin-bottom: 1.5rem;
-}
+  .auth-form button,
+  .auth-main form button[type="submit"] {
+    background: var(--primary);
+    color: #FFFFFF;
+    border: none;
+    border-radius: var(--radius);
+    padding: 0.6rem 1rem;
+    font-size: 0.95em;
+    cursor: pointer;
+  }
 
-.coming-soon-form {
-  max-width: 26rem;
+  .auth-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .auth-error {
+    color: var(--error);
+    font-size: 0.9em;
+  }
+
+  /* Starter coming-soon compatibility (launch.config.json — lib/launch.ts) */
+  .coming-soon-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 640px;
+    min-height: 70vh;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  .coming-soon-title {
+    font-size: 2.25rem;
+    letter-spacing: -0.02em;
+  }
+
+  .coming-soon-tagline {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .coming-soon-form {
+    max-width: 26rem;
+  }
 }

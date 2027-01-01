@@ -5,21 +5,44 @@ previews:
 
 services:
   - type: web
-    name: gembaflow-starter
+    name: teddykim-web
     runtime: node
-    plan: free
+    plan: standard
     # WARNING: Do not use standalone mode (node .next/standalone/server.js) —
     # static file copying is unreliable on Render, causing CSS/JS 404s.
     # Use `npm start` (next start) which handles static files natively.
-    # See docs/PATTERN-LIBRARY.md #9
-    buildCommand: npm install && npm run build
+    # See docs/PATTERN-LIBRARY.md #9 and docs/TECHNICAL-ARCHITECTURE.md ADR-001.
+    buildCommand: npm ci && rm -rf .next/cache && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      - key: SENTRY_DSN
-        sync: false
       - key: NODE_VERSION
         value: "20"
+      - key: SENTRY_DSN
+        sync: false
+      - key: SITE_URL
+        sync: false
+      - key: NEXT_PUBLIC_PLAUSIBLE_DOMAIN
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_WEBHOOK_SECRET
+        sync: false
+      # Optional: defaults to 100 (free tier) in lib/env.ts. Override in Render dashboard when upgrading.
+      - key: RESEND_DAILY_SEND_LIMIT
+        sync: false
+      - key: INTERNAL_CRON_SECRET
+        sync: false
+      - key: NEWSLETTER_FROM_EMAIL
+        sync: false
+      - key: WEEKLY_DIGEST_TO
+        sync: false
       - key: GITHUB_TOKEN
         sync: false
       - key: GITHUB_REPOSITORY
