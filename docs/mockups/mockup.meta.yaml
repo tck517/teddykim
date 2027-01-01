@@ -1,0 +1,34 @@
+mockup_format_version: 1
+last_generated_at: 2027-01-01T14:32:00Z
+generated_by: gembaflow/mockup v1 (downstream port)
+archetype: landing
+style: linear
+primary_color: "#5E6AD2"
+typography:
+  heading_scale: large
+  body_font: sans
+a11y_target: WCAG-AA
+i18n: single-locale
+state_needs: []
+data_viz: none
+compliance_ui: []
+components:
+  - header-nav
+  - hero-newsletter-cta
+  - video-companion-preview
+  - post-card-grid
+  - lead-magnet-card
+  - newsletter-signup-form
+  - footer-nav
+navigation:
+  pattern: flat
+  depth: 1
+information_density: sparse
+architect_notes: |
+  Static-first creator publishing site for teddykim.com companion to @teddykim YouTube.
+  No payments, pricing tiers, or end-user auth accounts in v1; the 3-column showcase
+  section maps to free confirm-to-download lead magnets (/resources/[slug], /start, /yt)
+  and the public newsletter archive (/newsletter/[slug]).
+  Include a chrome-free /start variant (no header/footer) for YouTube bio and description links.
+  Blog posts render repo-authored MDX with <Video provider="youtube" /> embeds.
+  Newsletter capture requires inline validation, double opt-in confirmation, and UTM capture.

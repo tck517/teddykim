@@ -212,3 +212,16 @@ To add a new platform:
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 
 <!-- FRAMEWORK:END -->
+
+
+## Project Context (`teddykim.com`)
+
+- **Hosting**: Render (see `.gembaflow-meta/PROJECT.md` and `render.yaml`).
+- **Database & Storage**: Supabase (PostgreSQL with RLS + private Storage bucket `lead-magnets` + PR branching).
+- **Email & Webhooks**: Resend (`RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET` for Svix, `RESEND_DAILY_SEND_LIMIT`).
+- **Monitoring**: Sentry (`SENTRY_DSN`, `sendDefaultPii: false`), Plausible (`NEXT_PUBLIC_PLAUSIBLE_DOMAIN` build-time script ID), UptimeRobot (`/api/health` keyword `ok`, `/api/health-synthetic/newsletter` keyword `reachable`).
+- **Render Guardrails (from `vibeacademy/website`)**:
+  - Never switch `startCommand` to Next.js standalone mode — always `npm start`.
+  - Keep `rm -rf .next/cache` in `buildCommand` and run `scripts/check-css-canary.sh` in `postbuild`.
+  - Opt-in previews via `[render preview]` (`previews: generation: manual`).
+  - Cron jobs sharing `INTERNAL_CRON_SECRET`: `token-cleanup` (daily) and `weekly-digest` (Monday morning). Rotate secret across web service and ALL crons together.

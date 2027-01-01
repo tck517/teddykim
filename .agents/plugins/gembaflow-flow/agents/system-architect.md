@@ -560,3 +560,33 @@ You are ready to provide expert architectural guidance on cloud patterns, distri
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 
 <!-- FRAMEWORK:END -->
+
+
+## Project-Specific Domain Analysis (`teddykim.com`)
+
+### Bounded Contexts
+
+1. **Publishing & Companion Blog (`content/blog/`, `app/blog/`, `lib/content.ts`)**
+   - Repo-authored MDX posts with frontmatter (`title`, `date`, `description`, `tags`, `cover`, `youtubeId?`, `draft?`) and provider-agnostic `<Video provider="youtube" />` embeds.
+   - Draft visibility invariant: hidden (404 + excluded from listing/sitemap) in prod; visible in dev and Render PR previews (`RENDER_EXTERNAL_URL` containing `-pr-`).
+2. **Newsletter & Audience Growth (`lib/newsletter/`, `app/api/newsletter/`, `app/(marketing)/newsletter/`)**
+   - Aggregates: `newsletter_subscribers` (lifecycle: `pending` -> `confirmed` -> `unsubscribed` | `bounced` | `complained`), `newsletter_broadcasts` (`draft` -> `sending` -> `sent` | `failed`, `slug`, `is_public`), `newsletter_send_log` (idempotent `(broadcast_id, subscriber_id)` + `resend_email_id`).
+   - Attribution: `source` (`start`, `homepage`, `blog`, `resource`, `admin_import`), `source_detail`, `utm_source`, `utm_medium`, `utm_campaign`.
+   - Inbound webhook: Svix-verified `POST /api/webhooks/resend`.
+3. **Lead Magnets & YouTube Funnel (`lib/lead-magnets/`, `app/(start)/start/`, `app/(marketing)/resources/`, `app/api/downloads/`)**
+   - Aggregates: `lead_magnets` (private Storage `storage_path` server-only), `lead_magnet_claims` (`UNIQUE(magnet_id, email)`, 7-day single-use SHA-256 `download_token_hash`, `token_used_at`).
+   - First-party short links (`lib/short-links.ts`): `/yt` -> `/start?utm_source=youtube&utm_medium=bio&utm_campaign=funnel1` (relative destinations only).
+4. **Operations & Observability (`render.yaml`, `app/api/health*`, `app/api/internal/`)**
+   - Render web service + `token-cleanup` and `weekly-digest` crons (`INTERNAL_CRON_SECRET`).
+   - Sentry (`sendDefaultPii: false`), Plausible (`pa-<hash>.js`), UptimeRobot (`/api/health` keyword `ok`, `/api/health-synthetic/newsletter` keyword `reachable`).
+
+### Key Architectural Decisions (`docs/TECHNICAL-ARCHITECTURE.md`)
+- ADR-001: Next.js 15 monolith on Render (non-standalone `npm start` + CSS canary).
+- ADR-002: Supabase Postgres RLS + private Storage `lead-magnets`.
+- ADR-003: Resend + Supabase newsletter engine (grounded in `vibeacademy/website`).
+- ADR-004: Repo-authored MDX blog with preview-only drafts.
+- ADR-005: Confirm-to-download lead magnets + relative `/yt` short links.
+- ADR-006: Observability triad (Sentry + Plausible + UptimeRobot).
+
+### Design Signals (`docs/mockups/mockup.meta.yaml`)
+- Archetype: `landing`, style: `linear` (`#5E6AD2`), `a11y_target: WCAG-AA`, `i18n: single-locale`, `state_needs: []`, `data_viz: none`, `compliance_ui: []`.

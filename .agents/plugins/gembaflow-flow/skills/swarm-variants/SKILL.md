@@ -69,7 +69,7 @@ Before running any planner or worker, verify all checks below. STOP and report t
 
 1. Iterate through the workflow's variant results **one at a time**:
    - If `pushed` is `false`, push the variant branch now (`git push -u origin <branch>`).
-   - Re-verify `gh auth status` shows the worker bot account (`{{bot.worker}}`).
+   - Re-verify `gh auth status` shows the worker bot account (`va-worker`).
    - `gh pr create --base main --head <branch>` with the worker-provided title and body.
    - Label the PR with `swarm-variant-{letter}`.
    - If the worker reported `build_status == "red"`, additionally label `swarm-failed`. The PR is opened regardless — failures are information.

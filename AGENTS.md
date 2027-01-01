@@ -83,19 +83,16 @@ Label vocabulary, JSON hygiene, and anti-Goodhart guardrails: `docs/BEADS-CONVEN
 
 ## Project-Specific Configuration
 
-<!--
-TEMPLATE: Fill in project-specific details below when using this template.
--->
-
 ### Project Information
 
 - **License**: BSL 1.1 (converts to Apache 2.0 after 3 years per release)
-- **Project Name**: [Your project name]
-- **Repository**: [GitHub repo URL]
-- **Issue Tracker**: beads (`bd`, prefix `[2-4 chars — set via scripts/init-beads.sh -p <prefix>]`) — see "Work-Item Tracking (Beads)"; boards render to `.gembaflow-boards/`
-- **Tech Stack**: [Languages, frameworks, tools]
-- **Database**: [Supabase (recommended) — provides ephemeral PR databases via branching]
-- **Organization**: [GitHub org name]
+- **Project Name**: `teddykim.com` (Companion Publishing & Newsletter Hub for `@teddykim`)
+- **Repository**: <https://github.com/tck517/teddykim>
+- **Issue Tracker**: beads (`bd`, prefix `tk`) — see "Work-Item Tracking (Beads)"; boards render to `.gembaflow-boards/`
+- **Tech Stack**: Next.js 15 (App Router), React 19, TypeScript 5, Tailwind CSS v4, MDX (`@mdx-js/mdx` + `gray-matter`), Resend (email + Svix webhooks), Sentry, Plausible Analytics, Vitest, Playwright BDD, hosted on Render
+- **Database**: Supabase (PostgreSQL with RLS + private Storage bucket `lead-magnets`) — ephemeral PR databases via branching
+- **Organization**: `tck517`
+- **Bot Accounts**: Worker `va-worker`, Reviewer `va-reviewer`
 
 ### Build & Test Commands
 
@@ -104,22 +101,29 @@ npm run dev          # Dev server (Next.js on port 3000)
 npm run lint         # ESLint
 npm run typecheck    # tsc --noEmit
 npm test             # Vitest
-npm run build        # Production build (standalone output)
+npm run validate     # Local CI mirror (markdownlint, json, version parity)
+npm run build        # Production build (non-standalone + CSS canary postbuild)
 ```
 
 ### Definition of Ready
 
-A bead is ready when it has: clear title, description with context, testable
-acceptance criteria, effort label (`effort:S/M/L/XL`), priority (P0–P3), and
-no unmet dependencies (`bd dep list <id>` clean). Note `bd ready` checks only
-open+unblocked — DoR completeness is a grooming judgment, not a query.
+A bead is ready when it has: clear title, description with context, the 4 Power
+Sections (`docs/TICKET-FORMAT.md`), testable acceptance criteria, effort label
+(`effort:S/M/L/XL`), priority (P0–P3), and no unmet dependencies
+(`bd dep list <id>` clean). Note `bd ready` checks only open+unblocked — DoR
+completeness is a grooming judgment, not a query.
 
 ### Definition of Done
 
 A bead is done when: all acceptance criteria met, GO posted (review comment +
-`verdict:go` label on the bead), tests passing, no lint errors, PR merged to
-main by a human, and the bead closed with provenance
+`verdict:go` label on the bead), tests passing, no lint/type errors, PR merged
+to main by a human, and the bead closed with provenance
 (`bd close <id> --reason="PR #N merged to main after GO review"`).
+
+Project-specific additions (see `docs/TECHNICAL-ARCHITECTURE.md`):
+- Schema changes require a versioned SQL migration in `supabase/migrations/` and a `supabase/seed.sql` update.
+- Newsletter/download routes require unit tests covering security invariants (RLS service-role only, SHA-256 token/IP hashing, `storage_path` non-leakage, Svix signature failure, `INTERNAL_CRON_SECRET` 401).
+- Public UI changes meet WCAG 2.1 AA (`a11y_target: WCAG-AA`).
 
 ---
 

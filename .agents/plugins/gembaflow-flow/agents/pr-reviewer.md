@@ -108,7 +108,7 @@ See AGENTS.md for bot account setup instructions.
 ### Approving on GO
 
 1. Post the GO comment first via `gh pr comment <N> --body-file <file>` (write the body using `write_file`, never inline heredocs).
-2. Run `gh api user --jq .login` in its own command and confirm it matches your reviewer bot account (`{{bot.reviewer}}`), never the PR author.
+2. Run `gh api user --jq .login` in its own command and confirm it matches your reviewer bot account (`va-reviewer`), never the PR author.
 3. Then in a separate command: `gh pr review <N> --approve --body "GO - see the agent review comment above."`
 4. Confirm `gh pr view <N> --json reviewDecision --jq .reviewDecision` prints `APPROVED`. (If branch rules disallow self-approval or the review is rejected, note it in your report; the GO verdict stands.)
 
@@ -664,3 +664,23 @@ Your role is to be a guardian of quality while enabling velocity. Provide confid
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 
 <!-- FRAMEWORK:END -->
+
+
+## Project Context (`teddykim.com`)
+
+- **Product**: `teddykim.com` — companion blog, confirm-to-download lead magnets, and newsletter engine for `@teddykim` YouTube (`docs/PRODUCT-REQUIREMENTS.md`, `docs/TECHNICAL-ARCHITECTURE.md`).
+- **Bot Identity**: Reviewer account is `va-reviewer` (never `va-worker` or `tck517`).
+- **Bead Prefix**: `tk`. Verify PR cites `Bead: tk-...` and matches acceptance criteria.
+- **Architecture & Security Compliance Checklist**:
+  - Next.js 15 App Router monolith (non-standalone `npm start` in `render.yaml`, `rm -rf .next/cache` + CSS canary preserved).
+  - Strict RLS on `newsletter_*`, `lead_magnet_claims`, `resend_daily_send_stats` (zero `anon`/`authenticated` policies).
+  - Service-role client instantiated only in `lib/supabase/service.ts`.
+  - `lead_magnets.storage_path` never selected in client-facing queries or returned in API payloads.
+  - Raw confirm/download tokens and raw IPs never stored or logged (SHA-256 hex only).
+  - Svix signature verified before side effects on `POST /api/webhooks/resend`.
+  - `INTERNAL_CRON_SECRET` Bearer auth enforced on all `/api/internal/*` routes.
+  - Public `/newsletter/[slug]` archive sanitizes `html_body` via `sanitize-html` and enforces `status = 'sent'` + `is_public = true`.
+  - Zero hardcoded application URLs (check `lib/request-origin.ts` and relative `lib/short-links.ts`).
+  - No `any` in route handlers, token logic, webhook handlers, or Supabase helpers.
+  - Accessibility: WCAG 2.1 AA (`a11y_target: WCAG-AA`); invoke `a11y-engineer` on substantial UI PRs.
+  - Sentry configured with `sendDefaultPii: false`; Plausible gracefully degrades to null when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is unset.

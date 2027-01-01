@@ -76,7 +76,7 @@ In swarm mode, the worker:
 - **MUST operate inside the assigned worktree.** Run all `git`, build, and test commands from inside the worktree directory. The primary clone belongs to the orchestrator.
 - **MUST treat the brief as additional implementation guidance on top of the ticket.** The brief is the "angle" this variant should take — modal vs inline vs progressive-disclosure, etc. Stay inside the ticket's scope; the brief shapes the approach, it does not redefine the scope.
 - **MUST push the pre-assigned branch after local tests have run.** Pushes are parallel-safe across variants because each variant is on a distinct branch in a distinct worktree.
-- **MUST NOT run `gh pr create` itself.** PR creation is serialized by the orchestrator at Phase 4 to avoid the `{{bot.worker}}` account-switch race. The worker instead reports `ready-to-open-PR` along with the proposed PR title, body, build status, and fork-impact summary — the orchestrator opens the PR using those inputs.
+- **MUST NOT run `gh pr create` itself.** PR creation is serialized by the orchestrator at Phase 4 to avoid the `va-worker` account-switch race. The worker instead reports `ready-to-open-PR` along with the proposed PR title, body, build status, and fork-impact summary — the orchestrator opens the PR using those inputs.
 - **MUST NOT apply PR labels itself.** The orchestrator labels each PR `swarm-variant-{letter}` after creation, and additionally `swarm-failed` if the worker reported a failed build.
 - **MUST NOT add the `in-review` / `pr:<N>` labels to the bead.** The orchestrator labels the bead once at Phase 4 end, not per variant. Solo's "label `in-review` when the PR opens" rule is suspended in swarm mode.
 

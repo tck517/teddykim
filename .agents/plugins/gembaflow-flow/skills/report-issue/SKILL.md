@@ -105,7 +105,7 @@ to exercise the real gh path against a repo you own.
 
 The `--dry-run` flag is the supported tool for QE re-runs that previously
 polluted upstream. If you want a recorded fixture issue (e.g. to test the
-auto-triage workflow), use `--fixture-repo {{bot.worker}}/<your-fixture-repo>`.
+auto-triage workflow), use `--fixture-repo va-worker/<your-fixture-repo>`.
 
 ## Report format reference
 

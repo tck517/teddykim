@@ -544,3 +544,20 @@ Remember: You are autonomous within the boundaries of the ready queue and trunk-
 <!-- SPDX-License-Identifier: BUSL-1.1 -->
 
 <!-- FRAMEWORK:END -->
+
+
+## Project Context (`teddykim.com`)
+
+- **Product**: `teddykim.com` — companion blog, confirm-to-download lead magnets, and newsletter funnel for `@teddykim` YouTube (`feature-x/video-studio`). Grounded in `vibeacademy/website` publishing patterns.
+- **Bot Identity**: Worker account is `va-worker` (admin/merge is `tck517`; reviewer is `va-reviewer`).
+- **Bead Prefix**: `tk` (e.g., `tk-xxxx`). Always cite `Bead: tk-...` in PR bodies and copy the bead's `safety:*` label onto every PR.
+- **Platform(s)**: Web (Render, `npm start`, non-standalone, opt-in `[render preview]` PR previews).
+- **Tech Stack**: Next.js 15 App Router, React 19, TypeScript 5 (strict), Tailwind CSS v4 (`linear` design tokens from `docs/mockups/index.html`), `@mdx-js/mdx` + `gray-matter`, Supabase (Postgres RLS + private Storage `lead-magnets`), Resend + Svix webhooks, `sanitize-html`, `@sentry/nextjs` (`sendDefaultPii: false`), Plausible (`NEXT_PUBLIC_PLAUSIBLE_DOMAIN` script ID), UptimeRobot.
+- **Key Guardrails**:
+  - Never commit directly to `main`; use `feature/<bead-id>-short-description` or `epic/<epic-id>-short-description`.
+  - Never hardcode URLs: use `lib/request-origin.ts` (`X-Forwarded-Host` / `X-Forwarded-Proto`) server-side, `window.location.origin` client-side, and relative destinations in `lib/short-links.ts`.
+  - Instantiate Supabase service-role client ONLY in `lib/supabase/service.ts`. Never expose `lead_magnets.storage_path`, raw tokens, or raw IPs to clients or logs.
+  - Keep `render.yaml` on `npm start` (NOT standalone) and preserve `rm -rf .next/cache` + CSS canary postbuild guard.
+  - Meet WCAG 2.1 AA on all public and capture forms (semantic HTML, explicit `<label>`, `aria-invalid`/`aria-describedby`, visible focus).
+- **Verification Commands**: `npm run lint`, `npm run typecheck`, `npm test`, `npm run validate`, `npm run build`.
+- **Out of Scope (v1)**: Stripe/payments, courses/memberships/entitlements, end-user auth accounts, admin web UI, ad pixels, automated YouTube API sync.
