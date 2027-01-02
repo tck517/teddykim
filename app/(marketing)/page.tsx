@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPostDate, listContent } from "@/lib/content";
+import { NewsletterCaptureBlock } from "@/components/newsletter/NewsletterCaptureBlock";
 
 export const dynamic = "force-static";
 
@@ -290,43 +291,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Newsletter capture slot (placeholder until SubscribeForm lands in tk-jsc.2) */}
+      {/* Newsletter capture */}
       <section
         id="newsletter"
         aria-label="Newsletter signup"
-        className="border-t border-[var(--border)] bg-[var(--surface)]"
+        className="border-t border-[var(--border)] bg-[var(--bg)]"
       >
-        <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-8">
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Get the next companion note in your inbox
-          </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-[var(--text-muted)]">
-            Double opt-in, sent once a week when a new @teddykim video or deep
-            dive drops. One-click unsubscribe on every email.
-          </p>
-
-          <div className="mx-auto mt-8 max-w-md rounded-[var(--radius)] border border-dashed border-[var(--border)] bg-[var(--bg)] px-6 py-8">
-            <h3 className="text-sm font-semibold">Issue #1 drops soon</h3>
-            <p className="mt-2 text-sm text-[var(--text-muted)]">
-              The double opt-in signup form is opening shortly. Published
-              newsletter editions will live permanently in the archive once the
-              first broadcast goes out.
-            </p>
-            <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-sm">
-              <Link
-                href="/newsletter"
-                className="font-medium text-[var(--primary)] hover:underline"
-              >
-                Visit newsletter archive &rarr;
-              </Link>
-              <Link
-                href="/privacy"
-                className="text-[var(--text-muted)] hover:text-[var(--text)] hover:underline"
-              >
-                Privacy &amp; consent details
-              </Link>
-            </div>
-          </div>
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-8">
+          <NewsletterCaptureBlock
+            source="homepage"
+            sourceDetail="home-footer"
+            testId="homepage-newsletter-capture"
+          />
         </div>
       </section>
     </div>
