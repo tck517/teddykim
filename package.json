@@ -21,7 +21,8 @@
     "gray-matter": "^4.0.3",
     "next": "^15",
     "react": "^19",
-    "react-dom": "^19"
+    "react-dom": "^19",
+    "resend": "^6.51.3"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

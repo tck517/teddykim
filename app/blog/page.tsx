@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { formatPostDate, listContent } from "@/lib/content";
+import { NewsletterCaptureBlock } from "@/components/newsletter/NewsletterCaptureBlock";
 
 export const dynamic = "force-static";
 
@@ -111,32 +112,13 @@ export default function BlogIndexPage() {
           </section>
         )}
 
-        {/* Newsletter CTA slot */}
-        <section
-          aria-label="Newsletter signup"
-          className="mt-14 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-8 text-center"
-        >
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Get the next companion note in your inbox
-          </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-[var(--text-muted)]">
-            Double opt-in, sent when a new @teddykim video or deep dive drops.
-            One-click unsubscribe on every email.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/#newsletter"
-              className="rounded-[var(--radius)] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#4E5AC0]"
-            >
-              Join the newsletter
-            </Link>
-            <Link
-              href="/newsletter"
-              className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-            >
-              Browse issue archive
-            </Link>
-          </div>
+        {/* Newsletter capture */}
+        <section aria-label="Newsletter signup" className="mt-14">
+          <NewsletterCaptureBlock
+            source="blog"
+            sourceDetail="blog-index"
+            testId="blog-index-newsletter-capture"
+          />
         </section>
       </div>
     </div>

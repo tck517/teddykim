@@ -69,7 +69,9 @@ describe("/blog index page", () => {
       a.getAttribute("href")
     );
     expect(ctaLinks).toContain("/blog/welcome-to-teddykim");
-    expect(ctaLinks).toContain("/#newsletter");
+    expect(ctaLinks).toContain("/newsletter");
+    expect(container.querySelector("form")).not.toBeNull();
+    expect(screen.getByLabelText(/email address/i)).toBeDefined();
   });
 });
 
@@ -122,7 +124,9 @@ describe("/blog/[slug] post page", () => {
       a.getAttribute("href")
     );
     expect(hrefs).toContain("/blog");
-    expect(hrefs).toContain("/#newsletter");
+    expect(hrefs).toContain("/newsletter");
+    expect(container.querySelector("form")).not.toBeNull();
+    expect(screen.getByLabelText(/email address/i)).toBeDefined();
 
     const text = container.textContent ?? "";
     for (const pattern of FORBIDDEN_COPY) {

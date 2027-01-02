@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ChromeGate } from "@/components/ChromeGate";
 import { PlausibleScript } from "@/components/PlausibleScript";
+import { UtmCapture } from "@/components/newsletter/UtmCapture";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { getFallbackOrigin } from "@/lib/request-origin";
@@ -35,6 +36,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <PlausibleScript />
+        <UtmCapture />
         <ChromeGate>
           <SiteHeader />
         </ChromeGate>

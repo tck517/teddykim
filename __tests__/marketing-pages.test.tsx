@@ -87,7 +87,8 @@ describe("home page (/)", () => {
       4
     );
     expect(container.querySelector('[aria-busy="true"]')).toBeNull();
-    expect(container.querySelector("form")).toBeNull();
+    expect(container.querySelector("form")).not.toBeNull();
+    expect(screen.getByLabelText(/email address/i)).toBeDefined();
 
     assertLinksSafe(container);
     assertNoForbiddenCopy(container);

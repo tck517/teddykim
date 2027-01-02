@@ -5,6 +5,7 @@ import * as runtime from "react/jsx-runtime";
 import { evaluate } from "@mdx-js/mdx";
 import { formatPostDate, listContent, loadContent } from "@/lib/content";
 import { mdxComponents } from "@/components/mdx-components";
+import { NewsletterCaptureBlock } from "@/components/newsletter/NewsletterCaptureBlock";
 
 export const dynamicParams = false;
 
@@ -131,32 +132,14 @@ export default async function BlogPostPage({
           <MDXContent />
         </article>
 
-        {/* Inline newsletter capture CTA slot */}
-        <section
-          aria-label="Newsletter signup"
-          className="mt-14 rounded-[var(--radius)] border border-[var(--border)] bg-[var(--surface)] p-8 text-center"
-        >
-          <h2 className="text-2xl font-semibold tracking-tight">
-            Want the next companion note in your inbox?
-          </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-[var(--text-muted)]">
-            Double opt-in, sent when a new @teddykim video or deep dive drops.
-            One-click unsubscribe on every email.
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/#newsletter"
-              className="rounded-[var(--radius)] bg-[var(--primary)] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#4E5AC0]"
-            >
-              Join the newsletter
-            </Link>
-            <Link
-              href="/newsletter"
-              className="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--bg)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
-            >
-              Browse issue archive
-            </Link>
-          </div>
+        {/* Inline newsletter capture */}
+        <section aria-label="Newsletter signup" className="mt-14">
+          <NewsletterCaptureBlock
+            source="blog"
+            sourceDetail={slug}
+            heading="Want the next companion note in your inbox?"
+            testId="blog-post-newsletter-capture"
+          />
         </section>
       </div>
     </div>
