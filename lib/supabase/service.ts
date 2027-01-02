@@ -1,30 +1,32 @@
 /**
  * Supabase service-role client — bypasses Row Level Security.
  *
- * Pattern Library reference: Pattern #24 (Magic Link Auth: Complete
- * Implementation). Ported from vibeacademy/website lib/supabase/service.ts
- * (production donor).
+ * Sole instantiation point for SUPABASE_SERVICE_ROLE_KEY in teddykim.com.
  *
- * Use this client ONLY in:
- * - Webhook handlers
- * - Admin-only server operations
+ * Use this client ONLY in server-side paths:
+ * - Newsletter subscribe, confirm, and unsubscribe route handlers
+ * - Lead-magnet claim and single-use download route handlers
+ * - Resend Svix webhook handler
+ * - Internal broadcast and cron route handlers
+ * - Server-side public archive reads (strict column allowlist + sanitization)
  *
- * NEVER use this client in:
- * - Server Components
- * - Route Handlers that serve authenticated users
- * - Any 'use client' file
+ * NEVER import or use this client in:
+ * - Any 'use client' component or browser-bundled module
  * - Middleware
+ * - Client-facing responses that could leak storage_path, raw tokens, or raw IPs
  *
- * The service role key must NEVER appear in NEXT_PUBLIC_* variables
- * or any code path that could reach the client bundle.
- *
- * Callers must gate on configuration: getSupabaseServiceRoleKey() throws
- * when SUPABASE_SERVICE_ROLE_KEY is absent (lazy, so builds succeed without
- * Supabase configuration).
+ * Configuration is validated lazily inside getSupabaseUrl() and
+ * getSupabaseServiceRoleKey(), so builds succeed when Supabase env vars are
+ * unset.
  */
 import { createClient } from "@supabase/supabase-js";
 import { getSupabaseUrl, getSupabaseServiceRoleKey } from "@/lib/env";
 
 export function createSupabaseService() {
-  return createClient(getSupabaseUrl(), getSupabaseServiceRoleKey());
+  return createClient(getSupabaseUrl(), getSupabaseServiceRoleKey(), {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  });
 }
