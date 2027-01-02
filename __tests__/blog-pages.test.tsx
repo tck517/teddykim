@@ -172,23 +172,24 @@ describe("app/sitemap.ts", () => {
   it("forces dynamic rendering so runtime origin and draft visibility are never stale", () => {
     expect(sitemapDynamic).toBe("force-dynamic");
   });
-  it("derives origin from SITE_URL over RENDER_EXTERNAL_URL with no hardcoded domain", () => {
+  it("derives origin from SITE_URL over RENDER_EXTERNAL_URL with no hardcoded domain", async () => {
     vi.stubEnv("SITE_URL", "https://custom-preview.example.test/");
     vi.stubEnv("RENDER_EXTERNAL_URL", "https://ignored.onrender.com");
 
-    const entries = sitemap();
+    const entries = await sitemap();
     const urls = entries.map((entry) => entry.url);
 
     expect(urls).toContain("https://custom-preview.example.test/");
     expect(urls).toContain("https://custom-preview.example.test/about");
     expect(urls).toContain("https://custom-preview.example.test/privacy");
     expect(urls).toContain("https://custom-preview.example.test/blog");
+    expect(urls).toContain("https://custom-preview.example.test/newsletter");
     expect(urls).toContain(
       "https://custom-preview.example.test/blog/welcome-to-teddykim"
     );
   });
 
-  it("falls back to RENDER_EXTERNAL_URL when SITE_URL is unset and excludes production drafts", () => {
+  it("falls back to RENDER_EXTERNAL_URL when SITE_URL is unset and excludes production drafts", async () => {
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("SITE_URL", "");
     vi.stubEnv("RENDER_EXTERNAL_URL", "https://app-prod.onrender.com");
@@ -205,7 +206,7 @@ describe("app/sitemap.ts", () => {
       },
     ]);
 
-    const entries = sitemap();
+    const entries = await sitemap();
     const urls = entries.map((entry) => entry.url);
 
     expect(urls).toContain("https://app-prod.onrender.com/blog/published-only");
